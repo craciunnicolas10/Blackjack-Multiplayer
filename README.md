@@ -12,7 +12,7 @@ Proiect pentru Inginerie Software, echipa **Dealerii**.
 ## Ce știe jocul
 
 - 1–4 jucători la același calculator, pe rând, sau 2–4 în rețea locală, câte unul pe calculator
-- pariuri cu jetoane (minim 10, maxim 500), Hit, Stand, Double
+- fiecare jucător începe cu 10000; pariuri cu jetoane (minim 10, fără maxim: cel mult cât are jucătorul), Hit, Stand, Double
 - dealerul trage până la 17; blackjack plătește 3:2, câștigul 1:1, egalul își păstrează pariul
 - animații pentru cărți și jetoane, sunete, ecran de rezultat după fiecare rundă
 - fereastră redimensionabilă și ecran complet (F11)

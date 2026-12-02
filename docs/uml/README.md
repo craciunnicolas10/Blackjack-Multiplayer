@@ -52,7 +52,7 @@ magick -density 144 use_case_diagram.svg use_case_diagram.png
 | Caz | Relație | Descriere |
 |---|---|---|
 | Verifică cererea de intrare | «include» în Intră într-un joc în rețea | Gazda acceptă jucătorul doar dacă are aceeași versiune a jocului, mai e loc la masă și numele e bun și nefolosit. |
-| Validează pariul | «include» în Plasează pariul | Pariul trebuie să fie între minim și maxim și să nu depășească banii jucătorului. |
+| Validează pariul | «include» în Plasează pariul | Pariul trebuie să fie cel puțin minimul (10) și să nu depășească banii jucătorului. |
 | Împarte cărțile inițiale | «extend» la Plasează pariul | După pariul ultimului jucător: câte o carte fiecăruia, apoi dealerului, de două ori. A doua carte a dealerului e cu fața în jos. |
 | Împarte o carte | «include» în Hit, Double, cărțile inițiale și tura dealerului | Scoate o carte din pachet și o dă cuiva. |
 | Calculează scorul | «include» în Împarte o carte | J/Q/K valorează 10, iar asul 11 sau 1. |

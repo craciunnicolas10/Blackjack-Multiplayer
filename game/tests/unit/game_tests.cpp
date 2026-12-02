@@ -194,7 +194,8 @@ TEST_F(GameTest, PlaceBetRejectsInvalidAmounts) {
     EXPECT_FALSE(game->PlaceBet(0, 0));
     EXPECT_FALSE(game->PlaceBet(0, -5));
     EXPECT_FALSE(game->PlaceBet(0, kMinBet - 1));
-    EXPECT_FALSE(game->PlaceBet(0, kMaxBet + 1));
+    EXPECT_FALSE(game->PlaceBet(0, kStartingBalance + 1));
+    EXPECT_FALSE(game->PlaceBet(0, kMaxBet));
 
     EXPECT_EQ(Balance(0), kStartingBalance);
     EXPECT_EQ(game->GetPlayer(0)->GetBet(), 0);
@@ -211,14 +212,14 @@ TEST_F(GameTest, PlaceBetRejectsInvalidPlayerIndex) {
     EXPECT_FALSE(game->CanPlaceBet(1));
 }
 
-TEST_F(GameTest, PlaceBetAcceptsMinAndMax) {
+TEST_F(GameTest, PlaceBetAcceptsMinAndWholeBalance) {
     ASSERT_NO_FATAL_FAILURE(Prepare(ArrangeDeck({{V(10), V(8)}, {V(10), V(8)}}, kDealer17), 2));
     ASSERT_TRUE(game->StartRound());
 
     EXPECT_TRUE(game->PlaceBet(0, kMinBet));
-    EXPECT_TRUE(game->PlaceBet(1, kMaxBet));
+    EXPECT_TRUE(game->PlaceBet(1, kStartingBalance));
     EXPECT_EQ(game->GetPlayer(0)->GetBet(), kMinBet);
-    EXPECT_EQ(game->GetPlayer(1)->GetBet(), kMaxBet);
+    EXPECT_EQ(game->GetPlayer(1)->GetBet(), kStartingBalance);
 }
 
 TEST_F(GameTest, PlaceBetTwiceIsRefused) {
@@ -409,9 +410,9 @@ TEST_F(GameTest, DoubleDownNeedsEnoughMoney) {
     const auto secondRound = ArrangeDeck({{V(5), V(6)}}, kDealer17, {V(10)});
     ASSERT_NO_FATAL_FAILURE(Prepare(Concat(losingRound, secondRound)));
 
-    ASSERT_NO_FATAL_FAILURE(BeginRound(kMaxBet));
+    ASSERT_NO_FATAL_FAILURE(BeginRound(kStartingBalance / 2));
     ASSERT_NO_FATAL_FAILURE(StandAll());
-    ASSERT_NO_FATAL_FAILURE(BeginRound(kMaxBet));
+    ASSERT_NO_FATAL_FAILURE(BeginRound(kStartingBalance / 2));
 
     ASSERT_EQ(game->GetState(), EGameState::PlayersTurn);
     EXPECT_EQ(Balance(0), 0);
@@ -473,9 +474,9 @@ TEST_F(GameTest, BrokePlayerCannotStartAnotherRound) {
     const auto round = ArrangeDeck({{V(10), V(8)}}, {V(10), V(9)});
     ASSERT_NO_FATAL_FAILURE(Prepare(Concat(round, round)));
 
-    ASSERT_NO_FATAL_FAILURE(BeginRound(kMaxBet));
+    ASSERT_NO_FATAL_FAILURE(BeginRound(kStartingBalance / 2));
     ASSERT_NO_FATAL_FAILURE(StandAll());
-    ASSERT_NO_FATAL_FAILURE(BeginRound(kMaxBet));
+    ASSERT_NO_FATAL_FAILURE(BeginRound(kStartingBalance / 2));
     ASSERT_NO_FATAL_FAILURE(StandAll());
 
     ASSERT_EQ(game->GetState(), EGameState::RoundOver);

@@ -1,6 +1,7 @@
 #pragma once
 #include <platform.h>
 
+#include <limits>
 #include <memory>
 #include <string>
 
@@ -13,7 +14,8 @@ namespace Backend {
     inline constexpr int kMaxPlayers = 4;
     inline constexpr int kStartingBalance = 10000;
     inline constexpr int kMinBet = 10;
-    inline constexpr int kMaxBet = 10000000000000;
+    // Fara limita de sus: pariul e limitat doar de banii jucatorului.
+    inline constexpr int kMaxBet = std::numeric_limits<int>::max();
 
     // Punctul de intrare in logica jocului. Se creeaza cu IGame::Produce().
     //
